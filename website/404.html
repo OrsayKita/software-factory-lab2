@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden – Noa Albrecht</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@200;300&family=Saira:wght@300;400&family=Allura&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 24px;
+    font-family: "Saira", "Segoe UI", system-ui, sans-serif; font-weight: 300; color: #fff;
+    background: #2f302c url("https://picsum.photos/seed/noa-404-nebel/1800/1200") center / cover;
+  }
+  body::before { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, .45); backdrop-filter: blur(2px); }
+  main { position: relative; max-width: 560px; }
+  .zahl { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 200; font-size: clamp(6rem, 26vw, 14rem); line-height: .85; letter-spacing: -.02em; }
+  h1 { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 300; text-transform: uppercase; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.05; margin-top: 12px; }
+  p { margin-top: 16px; color: rgba(255, 255, 255, .85); }
+  .unterschrift { font-family: "Allura", "Brush Script MT", cursive; font-size: 2.2rem; margin-top: 6px; }
+  a.knopf { display: inline-block; margin-top: 28px; color: #fff; text-decoration: none; border: 1.5px solid #fff; padding: 12px 22px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; transition: background .3s, color .3s; }
+  a.knopf:hover, a.knopf:focus-visible { background: #fff; color: #1d1d1b; outline: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="zahl" aria-hidden="true">404</div>
+  <h1>Hier hat sich der Nebel nicht gelichtet</h1>
+  <p>Diese Seite gibt es leider nicht. Vielleicht wurde sie verschoben, oder der Link hat einen kleinen Tippfehler.</p>
+  <div class="unterschrift" aria-hidden="true">Noa</div>
+  <a class="knopf" id="heim" href="/">Zurück zur Startseite</a>
+</main>
+<script>
+  // Auf GitHub Pages liegt die Seite in einem Unterordner (dem Repo-Namen)
+  if (location.hostname.endsWith("github.io")) {
+    document.getElementById("heim").href = "/" + location.pathname.split("/")[1] + "/";
+  }
+</script>
+</body>
+</html>

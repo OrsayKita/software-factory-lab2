@@ -2,239 +2,484 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noa Albrecht – Landschaftsfotografie aus der Schweiz</title>
-<meta name="description" content="Noa Albrecht fotografiert Wälder, Berge, Seen und Städte in der Schweiz. Portfolio, Journal und Kontakt.">
+<meta name="description" content="Noa Albrecht fotografiert Wälder, Berge, Seen und Städte in der Schweiz. Portfolio, Journal, Fine-Art-Prints und Anfragen.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noa Albrecht – Landschaftsfotografie">
+<meta property="og:description" content="Wälder, Berge, Seen und Städte in der Schweiz, fotografiert mit Geduld und natürlichem Licht.">
+<meta property="og:image" content="https://picsum.photos/seed/noa-wald-titel/1200/630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23fff'%3ENA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://picsum.photos">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@200;300;400&family=Saira:wght@300;400;500&family=Allura&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Noa Albrecht",
+  "jobTitle": "Landschaftsfotografin",
+  "address": { "@type": "PostalAddress", "addressLocality": "Zürich", "addressCountry": "CH" },
+  "email": "hallo@noa-albrecht.example"
+}
+</script>
+<script>
+  // Farbschema vor dem ersten Zeichnen setzen, damit nichts aufblitzt
+  try { const t = localStorage.getItem("thema"); if (t) document.documentElement.dataset.thema = t; } catch (e) {}
+</script>
 <style>
+  /* ---------- Gestaltungs-Grundwerte ---------- */
   :root {
     --bg: #ffffff;
+    --bg-2: #f4f3ef;
     --fg: #1d1d1b;
-    --muted: #6f6f6b;
-    --line: #e4e4e0;
+    --muted: #66665f;
+    --line: #e3e2dd;
+    --feld: #ffffff;
+    --fehler: #b3261e;
+    --ok: #2e6b3a;
     --condensed: "Saira Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
     --sans: "Saira", "Segoe UI", system-ui, sans-serif;
     --script: "Allura", "Brush Script MT", cursive;
-    --max: 1180px;
+    --max: 1240px;
+    --kopf-h: 88px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    color-scheme: light;
   }
+  :root[data-thema="dunkel"] {
+    --bg: #111110; --bg-2: #1a1a18; --fg: #efeee9; --muted: #a3a29b; --line: #2c2c29; --feld: #1a1a18;
+    --fehler: #f2b8b5; --ok: #9fd3a8; color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-thema="hell"]) {
+      --bg: #111110; --bg-2: #1a1a18; --fg: #efeee9; --muted: #a3a29b; --line: #2c2c29; --feld: #1a1a18;
+      --fehler: #f2b8b5; --ok: #9fd3a8; color-scheme: dark;
+    }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.7; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-weight: 300; line-height: 1.7; transition: background .4s, color .4s; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
-  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: none; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .springen { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--fg); color: var(--bg); padding: 10px 16px; text-decoration: none; transition: top .2s; }
+  .springen:focus { top: 12px; }
+  section[id], footer[id] { scroll-margin-top: calc(var(--kopf-h) + 8px); }
 
-  /* Kopfzeile */
-  header.kopf { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  /* ---------- Kopfzeile: blendet beim Runterscrollen aus ---------- */
+  header.kopf {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--kopf-h);
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent; transition: transform .45s var(--ease), border-color .3s, background .4s;
+  }
   header.kopf.gescrollt { border-color: var(--line); }
-  .kopf .wrap { display: flex; align-items: center; justify-content: space-between; height: 96px; gap: 24px; }
+  header.kopf.versteckt { transform: translateY(-100%); }
+  .kopf .wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 20px; }
   .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
-  .logo .unterschrift { font-family: var(--script); font-size: 2.6rem; font-weight: 400; letter-spacing: .01em; }
-  .logo .zusatz { font-size: .58rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin: 2px 0 0 46px; }
-  nav.haupt { display: flex; align-items: center; gap: 28px; }
+  .logo .unterschrift { font-family: var(--script); font-size: 2.5rem; font-weight: 400; }
+  .logo .zusatz { font-size: .56rem; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); margin: 2px 0 0 44px; }
+  nav.haupt { display: flex; align-items: center; gap: 26px; }
   nav.haupt ul { display: flex; gap: 22px; list-style: none; }
-  nav.haupt a { text-decoration: none; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: border-color .2s; }
-  nav.haupt a:hover, nav.haupt a.aktiv { border-color: var(--fg); }
+  nav.haupt ul a { text-decoration: none; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; position: relative; padding: 6px 0; }
+  nav.haupt ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+  nav.haupt ul a:hover::after, nav.haupt ul a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
   .knopf {
-    display: inline-block; text-decoration: none; border: 1.5px solid var(--fg); padding: 10px 18px;
-    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 400;
-    transition: background .2s, color .2s;
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border: 1.5px solid var(--fg); padding: 11px 20px;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; position: relative; overflow: hidden; isolation: isolate;
+    transition: color .35s var(--ease);
   }
-  .knopf:hover { background: var(--fg); color: var(--bg); }
-  nav.haupt a.knopf { border: 1.5px solid var(--fg); padding: 10px 18px; }
-  nav.haupt a.knopf:hover { border-color: var(--fg); }
-  section[id], footer[id] { scroll-margin-top: 96px; }
+  .knopf::before { content: ""; position: absolute; inset: 0; background: var(--fg); transform: translateY(101%); transition: transform .35s var(--ease); z-index: -1; }
+  .knopf:hover, .knopf:focus-visible { color: var(--bg); }
+  .knopf:hover::before, .knopf:focus-visible::before { transform: none; }
+  .knopf.voll { background: var(--fg); color: var(--bg); }
+  .knopf.voll::before { background: var(--bg); }
+  .knopf.voll:hover { color: var(--fg); }
+  .rund { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; transition: background .2s; }
+  .rund:hover { background: var(--bg-2); }
+  .rund svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .thema-knopf .mond { display: none; }
+  :root[data-thema="dunkel"] .thema-knopf .sonne { display: none; }
+  :root[data-thema="dunkel"] .thema-knopf .mond { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-thema="hell"]) .thema-knopf .sonne { display: none; }
+    :root:not([data-thema="hell"]) .thema-knopf .mond { display: block; }
+  }
   .menue-knopf { display: none; width: 44px; height: 44px; position: relative; }
-  .menue-knopf span, .menue-knopf::before, .menue-knopf::after {
-    content: ""; position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--fg); transition: transform .3s, opacity .3s;
-  }
-  .menue-knopf::before { top: 15px; } .menue-knopf span { top: 21px; } .menue-knopf::after { top: 27px; }
+  .menue-knopf span, .menue-knopf::before, .menue-knopf::after { content: ""; position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--fg); transition: transform .35s var(--ease), opacity .2s; }
+  .menue-knopf::before { top: 16px; } .menue-knopf span { top: 22px; } .menue-knopf::after { top: 28px; }
   .menue-knopf[aria-expanded="true"]::before { transform: translateY(6px) rotate(45deg); }
   .menue-knopf[aria-expanded="true"] span { opacity: 0; }
   .menue-knopf[aria-expanded="true"]::after { transform: translateY(-6px) rotate(-45deg); }
+  .kopf-rechts { display: flex; align-items: center; gap: 6px; }
 
-  /* Titelbild */
-  .titelbild { position: relative; height: min(58vh, 560px); min-height: 320px; overflow: hidden; background: #3b3a36; }
-  .titelbild img { width: 100%; height: 100%; object-fit: cover; animation: zoom 24s ease-in-out infinite alternate; }
-  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
-  .titelbild::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); }
-  .titelbild .text { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; color: #fff; padding: 0 20px; }
-  .titelbild h1 { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: .95; letter-spacing: .01em; }
-  .titelbild p { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(1.3rem, 3vw, 2.2rem); line-height: 1; letter-spacing: .03em; }
-
-  /* Einleitung */
-  .intro { text-align: center; padding-top: 72px; padding-bottom: 40px; }
-  .intro h2 { font-family: var(--sans); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.45rem); }
-  .intro p { color: var(--muted); max-width: 820px; margin: 18px auto 0; font-size: .98rem; }
-
-  /* Abschnitte */
-  section.abschnitt { padding: 56px 0 72px; }
-  .abschnitt h2.titel { text-align: center; font-family: var(--sans); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 40px; }
-  .raster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
-  .karte { text-decoration: none; display: block; text-align: left; width: 100%; }
-  .karte .bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #c9c7c0; }
-  .karte .bild img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-  .karte:hover .bild img { transform: scale(1.04); }
-  .karte .bild::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .28); transition: background .4s; }
-  .karte:hover .bild::after { background: rgba(0, 0, 0, .38); }
-  .karte .ueber {
-    position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; padding: 0 24px;
-    color: #fff; font-family: var(--condensed); font-weight: 300; text-transform: uppercase; line-height: .92;
-    font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+  /* ---------- Titelbild mit Parallaxe und Wort-für-Wort-Einblendung ---------- */
+  .titelbild { position: relative; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; background: #3b3a36; color: #fff; }
+  .titelbild .ebene { position: absolute; inset: -8% 0 0 0; }
+  .titelbild img { width: 100%; height: 100%; object-fit: cover; }
+  .titelbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.12) 35%, rgba(0,0,0,.45) 100%); }
+  .titelbild .text { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; padding: 0 20px; }
+  .titelbild h1 { font-family: var(--condensed); font-weight: 200; text-transform: uppercase; font-size: clamp(3rem, 10vw, 8.5rem); line-height: .9; letter-spacing: .005em; }
+  .titelbild .unterzeile { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(1.3rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: .06em; margin-top: 8px; }
+  .wort { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .04em; }
+  .wort > span { display: inline-block; transform: translateY(105%); animation: hoch 1.1s var(--ease) forwards; animation-delay: calc(var(--i) * 110ms + 200ms); }
+  @keyframes hoch { to { transform: none; } }
+  .titelbild .titel-unten { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; padding: 0 clamp(18px, 4vw, 40px); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: 0; animation: einblenden 1s 1.2s forwards; }
+  @keyframes einblenden { to { opacity: 1; } }
+  .scroll-hinweis { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; }
+  .scroll-hinweis i { width: 1px; height: 44px; background: rgba(255,255,255,.4); position: relative; overflow: hidden; }
+  .scroll-hinweis i::after { content: ""; position: absolute; left: 0; right: 0; height: 40%; background: #fff; animation: tropfen 2s var(--ease) infinite; }
+  @keyframes tropfen { from { top: -40%; } to { top: 100%; } }
+  @supports (animation-timeline: scroll()) {
+    .titelbild .ebene { animation: parallaxe linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .titelbild .text { animation: wegblenden linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    @keyframes parallaxe { to { transform: translateY(18%) scale(1.06); } }
+    @keyframes wegblenden { to { opacity: 0; transform: translateY(-40px); } }
   }
-  .karte .ueber small { display: block; font-size: .5em; letter-spacing: .04em; }
-  .karte .beschreibung { margin-top: 14px; font-size: .92rem; }
-  .karte .datum { color: var(--muted); font-size: .8rem; margin-top: 6px; }
-  .karte:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
-  .mitte { text-align: center; margin-top: 48px; }
 
-  /* Zitat-Band */
-  .band { background: #f4f3ef; padding: 80px 0; text-align: center; }
-  .band blockquote { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05; max-width: 900px; margin: 0 auto; }
-  .band cite { display: block; margin-top: 18px; font-style: normal; color: var(--muted); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
+  /* ---------- Einleitung ---------- */
+  .intro { padding-block: clamp(64px, 10vw, 120px) clamp(32px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
+  .intro h2 { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; }
+  .intro p { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.12rem); }
+  .intro p + p { margin-top: 16px; }
+  .kennzahlen { display: flex; gap: clamp(24px, 5vw, 56px); margin-top: 32px; flex-wrap: wrap; }
+  .kennzahlen b { display: block; font-family: var(--condensed); font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--fg); }
+  .kennzahlen span { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
 
-  /* Über mich */
-  .person { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; }
-  .person .bild { aspect-ratio: 4 / 5; overflow: hidden; background: #c9c7c0; }
+  /* ---------- Abschnittstitel ---------- */
+  section.abschnitt { padding-block: clamp(48px, 8vw, 96px); }
+  .abschnitt-kopf { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: clamp(24px, 4vw, 44px); flex-wrap: wrap; }
+  .abschnitt-kopf h2 { font-family: var(--sans); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: .1em; text-transform: uppercase; }
+  .abschnitt-kopf p { color: var(--muted); font-size: .92rem; max-width: 44ch; }
+  .textlink { text-decoration: none; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; display: inline-flex; gap: 8px; align-items: center; }
+  .textlink span { transition: transform .3s var(--ease); }
+  .textlink:hover span { transform: translateX(5px); }
+
+  /* ---------- Bento-Raster fürs Portfolio ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(180px, 20vw, 260px); gap: clamp(10px, 1.6vw, 20px); }
+  .bento .karte:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+  .bento .karte:nth-child(2), .bento .karte:nth-child(3) { grid-column: span 2; }
+  .bento .karte:nth-child(4), .bento .karte:nth-child(5) { grid-column: span 3; grid-row: span 1; }
+  .karte { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: #8d8a80; text-align: left; container-type: inline-size; }
+  .karte img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .karte:hover img, .karte:focus-visible img { transform: scale(1.05); }
+  .karte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.45)); transition: opacity .5s; }
+  .karte .ueber {
+    position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; padding: 0 16px; color: #fff;
+    font-family: var(--condensed); font-weight: 300; text-transform: uppercase; line-height: .92; font-size: clamp(1.9rem, 11cqi, 4.6rem);
+  }
+  .karte .meta { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; color: rgba(255,255,255,.88); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+  .karte:focus-visible { outline-offset: 4px; }
+
+  /* Einblenden beim Scrollen: modern per CSS, sonst per Skript */
+  .erscheint { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .erscheint.sichtbar { opacity: 1; transform: none; }
+  @supports (animation-timeline: view()) {
+    .erscheint, .erscheint.sichtbar { opacity: 1; transform: none; transition: none; animation: auftauchen linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes auftauchen { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- Zitat ---------- */
+  .band { background: var(--bg-2); padding-block: clamp(64px, 10vw, 120px); text-align: center; }
+  .band blockquote { font-family: var(--condensed); font-weight: 200; text-transform: uppercase; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; max-width: 18ch; margin: 0 auto; }
+  .band cite { display: block; margin-top: 22px; font-style: normal; font-family: var(--script); font-size: 2.2rem; }
+
+  /* ---------- Journal ---------- */
+  .journal { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
+  .beitrag { text-decoration: none; display: block; }
+  .beitrag .bild { aspect-ratio: 4 / 3; overflow: hidden; background: #8d8a80; }
+  .beitrag img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .beitrag:hover img { transform: scale(1.05); }
+  .beitrag .zeile { display: flex; gap: 10px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+  .beitrag h3 { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: 1.7rem; line-height: 1.05; margin-top: 8px; }
+  .beitrag p { color: var(--muted); font-size: .92rem; margin-top: 8px; }
+  .beitrag h3 span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); }
+  .beitrag:hover h3 span { background-size: 100% 1px; }
+
+  /* ---------- Über mich ---------- */
+  .person { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .person .bild { aspect-ratio: 4 / 5; overflow: hidden; background: #8d8a80; }
   .person .bild img { width: 100%; height: 100%; object-fit: cover; }
-  .person h2 { font-family: var(--sans); font-weight: 400; font-size: 1.6rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+  .person h2 { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; margin-bottom: 20px; }
   .person p { color: var(--muted); margin-bottom: 14px; }
-  .person .unterschrift { font-family: var(--script); font-size: 2.4rem; color: var(--fg); margin-top: 8px; }
+  .ausruestung { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; list-style: none; }
+  .ausruestung li { border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; font-size: .8rem; }
+  .person .unterschrift { font-family: var(--script); font-size: 2.6rem; margin-top: 10px; }
 
-  /* Fusszeile mit Newsletter */
-  footer { border-top: 1px solid var(--line); padding: 64px 0 32px; }
-  .fuss { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-  footer h3 { font-family: var(--sans); font-weight: 500; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+  /* ---------- Anfrage-Formular ---------- */
+  .anfrage { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(28px, 6vw, 88px); }
+  .anfrage h2 { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 4rem); line-height: .95; }
+  .anfrage .links p { color: var(--muted); margin-top: 18px; }
+  .anfrage .links ul { list-style: none; margin-top: 24px; }
+  .anfrage .links li { padding: 10px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  .anfrage .links li:last-child { border-bottom: 1px solid var(--line); }
+  form.formular { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .feld { display: flex; flex-direction: column; gap: 6px; }
+  .feld.breit { grid-column: 1 / -1; }
+  .feld label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+  .feld input, .feld select, .feld textarea {
+    background: var(--feld); border: 1px solid var(--line); border-bottom-color: var(--muted); padding: 13px 14px; font-size: 1rem; border-radius: 0;
+    transition: border-color .2s; width: 100%;
+  }
+  .feld textarea { min-height: 140px; resize: vertical; }
+  .feld input:focus, .feld select:focus, .feld textarea:focus { outline: none; border-color: var(--fg); box-shadow: inset 0 -1px 0 var(--fg); }
+  .feld [aria-invalid="true"] { border-color: var(--fehler); }
+  .feld .fehler { color: var(--fehler); font-size: .82rem; min-height: 1.2em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; text-transform: none; letter-spacing: 0; font-size: .9rem; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; border: 1px solid var(--line); padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .chips input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chips input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .formular .senden { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .meldung { font-size: .92rem; }
+  .meldung.gut { color: var(--ok); }
+
+  /* ---------- Fusszeile ---------- */
+  footer { border-top: 1px solid var(--line); padding-block: 64px 28px; }
+  .fuss { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+  .fuss > *, form.formular > *, .anfrage > *, .intro > *, .person > * { min-width: 0; }
+  html, body { overflow-x: clip; }
+  footer h3 { font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
   footer p, footer li { color: var(--muted); font-size: .9rem; }
   footer ul { list-style: none; }
   footer li { margin-bottom: 6px; }
   footer a { text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .newsletter { display: flex; margin-top: 16px; }
-  .newsletter input { flex: 1; min-width: 0; border: 1px solid #c9c7c0; border-right: none; padding: 12px 14px; font: inherit; font-size: .9rem; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .newsletter { display: flex; margin-top: 16px; max-width: 440px; }
+  .newsletter input { flex: 1; min-width: 0; background: var(--feld); border: 1px solid var(--line); border-right: none; padding: 12px 14px; font-size: .95rem; }
   .newsletter input:focus { outline: 2px solid var(--fg); outline-offset: -2px; }
-  .newsletter button { background: var(--fg); color: #fff; padding: 0 20px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
-  .danke { margin-top: 10px; font-size: .85rem; color: var(--fg); min-height: 1.4em; }
+  .newsletter button { background: var(--fg); color: var(--bg); padding: 0 20px; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
   .unten { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .8rem; }
 
-  /* Grossansicht */
-  dialog { border: none; background: #0c0c0b; color: #f2f1ec; width: 100vw; height: 100vh; max-width: none; max-height: none; padding: 0; }
-  dialog::backdrop { background: #0c0c0b; }
-  .lb { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 18px 28px; }
-  .lb-oben, .lb-unten { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-  .lb-oben strong { font-family: var(--condensed); font-weight: 300; font-size: 1.5rem; letter-spacing: .02em; }
-  .lb-bild { display: grid; place-items: center; min-height: 0; padding: 16px 0; }
-  .lb-bild img { max-height: calc(100svh - 170px); max-width: 100%; width: auto; height: auto; object-fit: contain; }
-  .lb button { border: 1px solid rgba(242, 241, 236, .35); padding: 9px 16px; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
-  .lb button:hover { border-color: #f2f1ec; }
+  /* ---------- Nach-oben-Knopf ---------- */
+  .nach-oben { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 30; width: 48px; height: 48px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .nach-oben.zeigen { opacity: 1; transform: none; pointer-events: auto; }
+  .nach-oben svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+  /* ---------- Begleiter am Mauszeiger (nur Computer) ---------- */
+  .zeiger { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255,255,255,.92); color: #1d1d1b; display: grid; place-items: center; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; transform: scale(0); transition: transform .35s var(--ease); }
+  .zeiger.an { transform: scale(1); }
+  @media (hover: none), (pointer: coarse) { .zeiger { display: none; } }
+
+  /* ---------- Grossansicht ---------- */
+  dialog.lb { border: none; background: #0b0b0a; color: #f2f1ec; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; }
+  dialog.lb::backdrop { background: #0b0b0a; }
+  dialog.lb[open] { animation: einblenden .3s forwards; }
+  .lb-innen { display: grid; grid-template-rows: auto 1fr auto auto; height: 100%; padding: max(14px, env(safe-area-inset-top)) clamp(12px, 3vw, 32px) max(14px, env(safe-area-inset-bottom)); gap: 10px; }
+  .lb-oben, .lb-unten { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .lb-oben strong { font-family: var(--condensed); font-weight: 300; text-transform: uppercase; font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: .02em; }
+  .lb-info { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #a9a8a1; }
+  .lb-buehne { position: relative; display: grid; place-items: center; min-height: 0; touch-action: pan-y; }
+  .lb-buehne { overflow: hidden; }
+  .lb-buehne img { max-width: 100%; max-height: calc(100dvh - 240px); width: auto; height: auto; object-fit: contain; transition: opacity .35s; }
+  .lb-buehne img.laedt { opacity: .35; }
+  .lb-pfeil { position: absolute; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; display: grid; place-items: center; transition: background .2s; }
+  .lb-pfeil:hover { background: rgba(0,0,0,.6); }
+  .lb-pfeil.zurueck { left: 0; } .lb-pfeil.weiter { right: 0; }
+  .lb-pfeil svg, .lb-zu svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .lb-zu { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .lb-zu:hover { border-color: #fff; }
+  .lb-leiste { display: flex; gap: 8px; overflow-x: auto; justify-content: center; padding: 4px 2px; scrollbar-width: none; }
+  .lb-leiste button { flex: 0 0 auto; width: 64px; height: 44px; overflow: hidden; opacity: .45; outline-offset: 2px; transition: opacity .2s; background: #2a2a27; }
+  .lb-leiste button[aria-current="true"] { opacity: 1; outline: 1.5px solid #fff; }
+  .lb-leiste img { width: 100%; height: 100%; object-fit: cover; }
+  .lb-zaehler { font-size: .8rem; letter-spacing: .14em; color: #a9a8a1; text-align: center; }
+  ::view-transition-old(foto), ::view-transition-new(foto) { animation-duration: .5s; animation-timing-function: var(--ease); }
 
   .ersatz { background: linear-gradient(135deg, #8d8a80, #4f4d47); }
 
-  @media (max-width: 960px) {
+  /* ---------- Handy und Tablet ---------- */
+  @media (max-width: 980px) {
+    :root { --kopf-h: 72px; }
     .menue-knopf { display: block; }
-    header.kopf { backdrop-filter: none; background: #fff; }
-    section[id], footer[id] { scroll-margin-top: 80px; }
-    nav.haupt {
-      position: fixed; inset: 80px 0 0 0; background: #fff; flex-direction: column; align-items: flex-start;
-      padding: 32px; gap: 32px; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s, visibility .25s;
-    }
-    nav.haupt.offen { opacity: 1; transform: none; visibility: visible; }
-    nav.haupt ul { flex-direction: column; gap: 18px; }
-    nav.haupt a { font-size: 1.1rem; }
-    .kopf .wrap { height: 80px; }
-    .logo .unterschrift { font-size: 2.2rem; }
+    header.kopf { backdrop-filter: none; background: var(--bg); }
+    nav.haupt { position: fixed; top: var(--kopf-h); left: 0; right: 0; height: calc(100dvh - var(--kopf-h)); background: var(--bg); flex-direction: column; align-items: flex-start; padding: 28px clamp(18px, 4vw, 40px); gap: 30px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, transform .3s var(--ease), visibility .3s; overflow-y: auto; }
+    nav.haupt.offen { opacity: 1; visibility: visible; transform: none; }
+    nav.haupt ul { flex-direction: column; gap: 6px; }
+    nav.haupt ul a { font-family: var(--condensed); font-weight: 300; font-size: 2.4rem; letter-spacing: .01em; }
+    .logo .unterschrift { font-size: 2.1rem; }
+    .logo .zusatz { margin-left: 38px; }
+    .intro, .person, .anfrage { grid-template-columns: 1fr; }
+    .journal { grid-template-columns: 1fr 1fr; }
+    .journal .beitrag:nth-child(3) { display: none; }
     .fuss { grid-template-columns: 1fr 1fr; }
     .fuss > :first-child { grid-column: 1 / -1; }
   }
-  @media (max-width: 680px) {
-    .wrap { padding: 0 18px; }
-    .titelbild { height: 62svh; }
-    .intro { padding-top: 48px; padding-bottom: 24px; }
-    .intro p { text-align: left; }
-    section.abschnitt { padding: 40px 0 56px; }
-    .raster { grid-template-columns: 1fr; gap: 36px; }
-    .karte .ueber { font-size: clamp(2.2rem, 11vw, 3.2rem); }
-    .person { grid-template-columns: 1fr; gap: 28px; }
-    .band { padding: 56px 0; }
+  @media (max-width: 640px) {
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; }
+    .bento .karte:nth-child(1) { grid-column: 1 / -1; grid-row: span 2; }
+    .bento .karte:nth-child(2), .bento .karte:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+    .bento .karte:nth-child(4), .bento .karte:nth-child(5) { grid-column: 1 / -1; grid-row: span 1; }
+    .karte .meta { font-size: .64rem; left: 10px; right: 10px; bottom: 8px; }
+    .karte .meta span:last-child { display: none; }
+    .journal { grid-template-columns: 1fr; }
+    .journal .beitrag:nth-child(3) { display: block; }
+    form.formular { grid-template-columns: 1fr; }
     .fuss { grid-template-columns: 1fr; }
-    .lb { padding: 14px 12px; }
+    .titelbild .titel-unten .ort { display: none; }
+    .titelbild .titel-unten { justify-content: center; }
+    .lb-pfeil { display: none; }
+    .lb-leiste { justify-content: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .wort > span { transform: none; }
+    .titelbild .titel-unten { opacity: 1; }
+    .erscheint { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<a class="springen" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf" id="kopf">
   <div class="wrap">
-    <a class="logo" href="#start" aria-label="Noa Albrecht, zur Startseite">
+    <a class="logo" href="#start" aria-label="Noa Albrecht, zum Seitenanfang">
       <span class="unterschrift">Noa Albrecht</span>
       <span class="zusatz">Fotografie</span>
     </a>
-    <button class="menue-knopf" id="menueKnopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptNav"><span></span></button>
     <nav class="haupt" id="hauptNav" aria-label="Hauptnavigation">
       <ul>
-        <li><a href="#start" class="aktiv">Start</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#journal">Journal</a></li>
         <li><a href="#ueber">Über mich</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#anfrage">Anfrage</a></li>
       </ul>
-      <a class="knopf" href="#kontakt">Prints</a>
+      <a class="knopf" href="#anfrage">Prints bestellen</a>
     </nav>
+    <div class="kopf-rechts">
+      <button class="rund thema-knopf" id="themaKnopf" type="button" aria-label="Hell- oder Dunkelmodus wechseln">
+        <svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="menue-knopf" id="menueKnopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptNav"><span></span></button>
+    </div>
   </div>
 </header>
 
 <main id="start">
-  <section class="titelbild">
-    <img src="https://picsum.photos/seed/noa-wald-titel/2000/1100" alt="Nebliger Wald im Herbst" fetchpriority="high">
+  <section class="titelbild" aria-label="Willkommen">
+    <div class="ebene">
+      <img src="https://picsum.photos/seed/noa-wald-titel/1600/1000"
+           srcset="https://picsum.photos/seed/noa-wald-titel/800/1000 800w, https://picsum.photos/seed/noa-wald-titel/1600/1000 1600w, https://picsum.photos/seed/noa-wald-titel/2400/1500 2400w"
+           sizes="100vw" alt="Nebliger Buchenwald am frühen Morgen" fetchpriority="high" decoding="async" width="1600" height="1000">
+    </div>
     <div class="text">
-      <h1>Noa Albrecht</h1>
-      <p>Landschaftsfotografin</p>
+      <h1 class="woerter">Noa Albrecht</h1>
+      <p class="unterzeile woerter">Landschaftsfotografin</p>
+    </div>
+    <div class="titel-unten">
+      <span class="ort">Zürich · Schweiz</span>
+      <a class="scroll-hinweis" href="#inhalt" aria-label="Zum Inhalt scrollen"><span>Entdecken</span><i aria-hidden="true"></i></a>
+      <span class="ort">Seit 2014</span>
     </div>
   </section>
 
-  <div class="wrap intro">
-    <h2>Landschafts- und Stadtfotografie aus der Schweiz und darüber hinaus</h2>
-    <p>Noa Albrecht ist Landschaftsfotografin aus Zürich. Zwischen Jura und Alpen sucht sie die stillen Momente: Nebel über dem Wald, das erste Licht am See, die blaue Stunde in der Stadt. Sie arbeitet langsam, mit Stativ und viel Geduld, und kehrt oft über Jahre an dieselben Orte zurück.</p>
+  <div class="wrap intro" id="inhalt" tabindex="-1">
+    <h2 class="erscheint">Stille Momente zwischen Jura und Alpen</h2>
+    <div class="erscheint">
+      <p>Ich fotografiere Wälder, Berge, Seen und Städte in der Schweiz. Am liebsten früh am Morgen, wenn Nebel im Tal liegt und die Welt noch leise ist.</p>
+      <p>Ich arbeite langsam, mit Stativ und natürlichem Licht, und kehre oft über Jahre an dieselben Orte zurück. Meine Bilder gibt es als handsignierte Fine-Art-Prints und für Magazine, Bücher und Unternehmen.</p>
+      <div class="kennzahlen">
+        <div><b>12</b><span>Jahre draussen</span></div>
+        <div><b>26</b><span>Kantone fotografiert</span></div>
+        <div><b>40+</b><span>Publikationen</span></div>
+      </div>
+    </div>
   </div>
 
-  <section class="abschnitt" id="portfolio">
+  <section class="abschnitt" id="portfolio" aria-labelledby="portfolio-titel">
     <div class="wrap">
-      <h2 class="titel">Portfolio</h2>
-      <div class="raster" id="portfolioRaster"></div>
+      <div class="abschnitt-kopf erscheint">
+        <h2 id="portfolio-titel">Portfolio</h2>
+        <p>Fünf Serien, entstanden über viele Jahre. Wähle eine Serie, um sie in voller Grösse zu sehen.</p>
+      </div>
+      <div class="bento" id="bento"></div>
     </div>
   </section>
 
   <section class="band" aria-label="Zitat">
-    <div class="wrap">
+    <div class="wrap erscheint">
       <blockquote>Das beste Licht kommt selten pünktlich. Man muss schon da sein, wenn es kommt.</blockquote>
-      <cite>Noa Albrecht</cite>
+      <cite>Noa</cite>
     </div>
   </section>
 
-  <section class="abschnitt" id="journal">
+  <section class="abschnitt" id="journal" aria-labelledby="journal-titel">
     <div class="wrap">
-      <h2 class="titel">Neueste Beiträge</h2>
-      <div class="raster" id="journalRaster"></div>
-      <div class="mitte"><a class="knopf" href="#journal">Alle Beiträge lesen</a></div>
+      <div class="abschnitt-kopf erscheint">
+        <h2 id="journal-titel">Journal</h2>
+        <a class="textlink" href="#journal">Alle Beiträge <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="journal" id="journalListe"></div>
     </div>
   </section>
 
-  <section class="abschnitt" id="ueber">
+  <section class="abschnitt" id="ueber" aria-labelledby="ueber-titel">
     <div class="wrap person">
-      <div class="bild"><img src="https://picsum.photos/seed/noa-person/900/1125" alt="Noa Albrecht mit Kamera und Stativ" loading="lazy"></div>
-      <div>
-        <h2>Über mich</h2>
-        <p>Ich bin in einem kleinen Dorf am Zürichsee aufgewachsen und habe mit vierzehn die alte Kamera meines Grossvaters geerbt. Seitdem bin ich draussen, am liebsten früh am Morgen, wenn die Welt noch leise ist.</p>
-        <p>Heute fotografiere ich Landschaften und Städte für Magazine, Bücher und Menschen, die sich ein Stück Natur an die Wand hängen möchten. Alle Bilder gibt es als handsignierte Fine-Art-Prints.</p>
-        <div class="unterschrift">Noa</div>
+      <div class="bild erscheint"><img src="https://picsum.photos/seed/noa-person/900/1125" srcset="https://picsum.photos/seed/noa-person/600/750 600w, https://picsum.photos/seed/noa-person/900/1125 900w" sizes="(max-width: 980px) 100vw, 45vw" alt="Noa Albrecht mit Kamera und Stativ am Seeufer" loading="lazy" decoding="async" width="900" height="1125"></div>
+      <div class="erscheint">
+        <h2 id="ueber-titel">Über mich</h2>
+        <p>Aufgewachsen bin ich in einem kleinen Dorf am Zürichsee. Mit vierzehn habe ich die alte Kamera meines Grossvaters geerbt, und seitdem bin ich draussen, bei jedem Wetter.</p>
+        <p>Heute fotografiere ich für Magazine, Bücher und Menschen, die sich ein Stück Natur an die Wand hängen möchten. Jedes Bild entsteht vor Ort, ohne künstliche Elemente.</p>
+        <ul class="ausruestung" aria-label="Meine Ausrüstung">
+          <li>Mittelformat-Kamera</li><li>35 mm und 90 mm</li><li>Carbon-Stativ</li><li>Graufilter</li>
+        </ul>
+        <div class="unterschrift" aria-hidden="true">Noa</div>
       </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="anfrage" aria-labelledby="anfrage-titel">
+    <div class="wrap anfrage">
+      <div class="links erscheint">
+        <h2 id="anfrage-titel">Lass uns<br>zusammen&shy;arbeiten</h2>
+        <p>Für Prints, Auftragsarbeiten und Workshops. Ich antworte in der Regel innerhalb von zwei Arbeitstagen.</p>
+        <ul>
+          <li><a href="mailto:hallo@noa-albrecht.example">hallo@noa-albrecht.example</a></li>
+          <li>Atelier in Zürich, nach Vereinbarung</li>
+        </ul>
+      </div>
+      <form class="formular erscheint" id="anfrageForm" novalidate>
+        <div class="feld">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required aria-describedby="name-fehler">
+          <span class="fehler" id="name-fehler"></span>
+        </div>
+        <div class="feld">
+          <label for="email">E-Mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-fehler">
+          <span class="fehler" id="email-fehler"></span>
+        </div>
+        <fieldset class="feld breit" style="border:none">
+          <legend style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Worum geht es?</legend>
+          <div class="chips">
+            <label><input type="radio" name="art" value="Print" checked><span>Print kaufen</span></label>
+            <label><input type="radio" name="art" value="Auftrag"><span>Auftrag</span></label>
+            <label><input type="radio" name="art" value="Workshop"><span>Workshop</span></label>
+            <label><input type="radio" name="art" value="Anderes"><span>Anderes</span></label>
+          </div>
+        </fieldset>
+        <div class="feld breit">
+          <label for="nachricht">Nachricht</label>
+          <textarea id="nachricht" name="nachricht" required minlength="10" aria-describedby="nachricht-fehler"></textarea>
+          <span class="fehler" id="nachricht-fehler"></span>
+        </div>
+        <div class="senden">
+          <button class="knopf voll" type="submit">Anfrage senden</button>
+          <span class="meldung" id="meldung" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -244,13 +489,13 @@
     <div class="fuss">
       <div>
         <h3>Newsletter</h3>
-        <p>Einmal im Monat: neue Bilder, Geschichten hinter den Fotos und Termine für Ausstellungen.</p>
-        <form class="newsletter" id="newsletter">
-          <label for="mail" class="sr" style="position:absolute;left:-9999px">E-Mail-Adresse</label>
-          <input id="mail" type="email" placeholder="E-Mail-Adresse" required>
+        <p>Einmal im Monat: neue Bilder, Geschichten dahinter und Ausstellungstermine. Kein Spam.</p>
+        <form class="newsletter" id="newsletter" novalidate>
+          <label for="nl-mail" class="sr">E-Mail-Adresse für den Newsletter</label>
+          <input id="nl-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required>
           <button type="submit">Anmelden</button>
         </form>
-        <div class="danke" id="danke" role="status"></div>
+        <p class="meldung" id="nl-meldung" role="status" aria-live="polite" style="margin-top:10px"></p>
       </div>
       <div>
         <h3>Kontakt</h3>
@@ -261,12 +506,11 @@
         </ul>
       </div>
       <div>
-        <h3>Mehr</h3>
+        <h3>Rechtliches</h3>
         <ul>
-          <li><a href="#ueber">Über mich</a></li>
-          <li><a href="#kontakt">Prints bestellen</a></li>
           <li><a href="#">Impressum</a></li>
           <li><a href="#">Datenschutz</a></li>
+          <li><a href="status.html">Build-Status</a></li>
         </ul>
       </div>
     </div>
@@ -277,137 +521,284 @@
   </div>
 </footer>
 
-<dialog id="lightbox" aria-label="Bildansicht">
-  <div class="lb">
-    <div class="lb-oben"><strong id="lbTitel"></strong><button type="button" id="lbZu">Schliessen ✕</button></div>
-    <div class="lb-bild"><img id="lbBild" alt=""></div>
-    <div class="lb-unten">
-      <button type="button" id="lbZurueck" aria-label="Vorheriges Bild">← Zurück</button>
-      <span id="lbZaehler"></span>
-      <button type="button" id="lbWeiter" aria-label="Nächstes Bild">Weiter →</button>
+<button class="nach-oben" id="nachOben" type="button" aria-label="Zurück nach oben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="zeiger" id="zeiger" aria-hidden="true">Ansehen</div>
+
+<dialog class="lb" id="lightbox" aria-labelledby="lbTitel">
+  <div class="lb-innen">
+    <div class="lb-oben">
+      <div><strong id="lbTitel"></strong><div class="lb-info" id="lbInfo"></div></div>
+      <button class="lb-zu" id="lbZu" type="button" aria-label="Grossansicht schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+    <div class="lb-buehne" id="lbBuehne">
+      <img id="lbBild" alt="">
+      <button class="lb-pfeil zurueck" id="lbZurueck" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="lb-pfeil weiter" id="lbWeiter" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="lb-leiste" id="lbLeiste" role="group" aria-label="Bilder dieser Serie"></div>
+    <div class="lb-zaehler" id="lbZaehler" aria-live="polite"></div>
   </div>
 </dialog>
 
 <script>
-  // Platzhalter-Fotos von picsum.photos: einfach durch eigene Dateien ersetzen
-  const bild = (seed, b, h) => `https://picsum.photos/seed/${seed}/${b}/${h}`;
+  // Platzhalter-Fotos von picsum.photos: durch eigene Dateien ersetzen, z. B. "fotos/wald-1.jpg"
+  const foto = (seed, b, h) => `https://picsum.photos/seed/${seed}/${b}/${h}`;
+  const sanft = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const serien = [
-    { zeile1: "Wälder", zeile2: "im Nebel", text: "Buchen, Fichten und Moos: der Wald am Uetliberg zu allen Jahreszeiten.", seed: "noa-serie-wald", anzahl: 6 },
-    { zeile1: "Berge", zeile2: "Engadin", text: "Grate, Gletscher und Arvenwälder im Oberengadin.", seed: "noa-serie-berg", anzahl: 6 },
-    { zeile1: "Stille", zeile2: "Seen", text: "Morgendämmerung an kleinen Bergseen und am Zürichsee.", seed: "noa-serie-see", anzahl: 6 },
-    { zeile1: "Zürich", zeile2: "zeitlos", text: "Die Stadt in Schwarzweiss, mit langen Belichtungszeiten.", seed: "noa-serie-stadt", anzahl: 6 }
+    { z1: "Wälder", z2: "im Nebel", ort: "Uetliberg und Sihlwald", jahre: "2019–2026", seed: "noa-serie-wald", anzahl: 8 },
+    { z1: "Berge", z2: "Engadin", ort: "Oberengadin", jahre: "2021–2025", seed: "noa-serie-berg", anzahl: 8 },
+    { z1: "Stille", z2: "Seen", ort: "Zürichsee und Bergseen", jahre: "2018–2026", seed: "noa-serie-see", anzahl: 8 },
+    { z1: "Zürich", z2: "zeitlos", ort: "Zürich, Schwarzweiss", jahre: "2022–2026", seed: "noa-serie-stadt", anzahl: 8 },
+    { z1: "Erster", z2: "Schnee", ort: "Jura", jahre: "2020–2025", seed: "noa-serie-schnee", anzahl: 8 }
   ];
-
   const beitraege = [
-    { zeile1: "Herbst im", zeile2: "Sihlwald", text: "Ein nebliger Morgen im ältesten Buchenwald des Kantons.", datum: "24. November 2026", seed: "noa-j1" },
-    { zeile1: "Mein Jahr", zeile2: "2026", text: "Meine zwölf liebsten Bilder des Jahres und was ich daraus gelernt habe.", datum: "12. November 2026", seed: "noa-j2" },
-    { zeile1: "Blaue Stunde", zeile2: "am Limmatquai", text: "Wie die zwanzig Minuten nach Sonnenuntergang die Stadt verwandeln.", datum: "30. Oktober 2026", seed: "noa-j3" },
-    { zeile1: "Drei Tage", zeile2: "Val Fex", text: "Unterwegs mit Zelt und Kamera in einem der stillsten Täler der Schweiz.", datum: "8. Oktober 2026", seed: "noa-j4" }
+    { titel: "Herbst im Sihlwald", text: "Ein nebliger Morgen im ältesten Buchenwald des Kantons.", datum: "24.11.2026", art: "Unterwegs", seed: "noa-j1" },
+    { titel: "Mein Jahr 2026", text: "Meine zwölf liebsten Bilder des Jahres und was ich daraus gelernt habe.", datum: "12.11.2026", art: "Rückblick", seed: "noa-j2" },
+    { titel: "Blaue Stunde am Limmatquai", text: "Wie die zwanzig Minuten nach Sonnenuntergang die Stadt verwandeln.", datum: "30.10.2026", art: "Technik", seed: "noa-j3" }
   ];
 
   function ersatz(img) {
-    img.addEventListener("error", () => { img.style.visibility = "hidden"; img.parentElement.classList.add("ersatz"); });
+    img.addEventListener("error", () => { img.style.visibility = "hidden"; img.parentElement.classList.add("ersatz"); }, { once: true });
   }
   document.querySelectorAll("img").forEach(ersatz);
 
-  function karte(eintrag, alsKnopf) {
-    const el = document.createElement(alsKnopf ? "button" : "a");
-    el.className = "karte";
-    if (alsKnopf) el.type = "button"; else el.href = "#journal";
-    const rahmen = document.createElement("div");
-    rahmen.className = "bild";
+  // Wörter im Titel einzeln einblenden
+  document.querySelectorAll(".woerter").forEach((el, block) => {
+    const woerter = el.textContent.trim().split(/\s+/);
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.textContent = "";
+    woerter.forEach((w, i) => {
+      const aussen = document.createElement("span");
+      aussen.className = "wort";
+      aussen.setAttribute("aria-hidden", "true");
+      const innen = document.createElement("span");
+      innen.textContent = w;
+      innen.style.setProperty("--i", i + block * 2);
+      aussen.append(innen);
+      el.append(aussen, " ");
+    });
+  });
+
+  // Portfolio im Bento-Raster
+  const bento = document.getElementById("bento");
+  serien.forEach((s, i) => {
+    const k = document.createElement("button");
+    k.type = "button";
+    k.className = "karte erscheint";
+    k.setAttribute("aria-label", `Serie ${s.z1} ${s.z2} ansehen, ${s.anzahl} Bilder`);
     const img = document.createElement("img");
-    img.src = bild(eintrag.seed, 1200, 800);
-    img.alt = `${eintrag.zeile1} ${eintrag.zeile2}`;
+    const breit = i === 0 ? 1600 : 900;
+    img.src = foto(`${s.seed}-0`, breit, Math.round(breit * 0.75));
+    img.srcset = `${foto(`${s.seed}-0`, 600, 450)} 600w, ${foto(`${s.seed}-0`, 1200, 900)} 1200w, ${foto(`${s.seed}-0`, 1600, 1200)} 1600w`;
+    img.sizes = i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 50vw, 33vw";
+    img.alt = "";
     img.loading = "lazy";
+    img.decoding = "async";
     ersatz(img);
-    const ueber = document.createElement("div");
+    const ueber = document.createElement("span");
     ueber.className = "ueber";
     ueber.setAttribute("aria-hidden", "true");
-    ueber.append(eintrag.zeile1, document.createElement("br"), eintrag.zeile2);
-    rahmen.append(img, ueber);
-    const p = document.createElement("p");
-    p.className = "beschreibung";
-    p.textContent = eintrag.text;
-    el.append(rahmen, p);
-    if (eintrag.datum) {
-      const d = document.createElement("p");
-      d.className = "datum";
-      d.textContent = eintrag.datum;
-      el.append(d);
-    }
-    return el;
+    ueber.append(s.z1, document.createElement("br"), s.z2);
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.setAttribute("aria-hidden", "true");
+    const m1 = document.createElement("span"); m1.textContent = `${s.anzahl} Bilder`;
+    const m2 = document.createElement("span"); m2.textContent = s.jahre;
+    meta.append(m1, m2);
+    k.append(img, ueber, meta);
+    k.addEventListener("click", () => oeffne(i, img));
+    bento.append(k);
+  });
+
+  // Journal
+  const journalListe = document.getElementById("journalListe");
+  beitraege.forEach(b => {
+    const a = document.createElement("a");
+    a.className = "beitrag erscheint";
+    a.href = "#journal";
+    a.innerHTML = `<div class="bild"><img loading="lazy" decoding="async" alt="" width="800" height="600"></div>
+      <div class="zeile"><span></span><span aria-hidden="true">·</span><time></time></div><h3><span></span></h3><p></p>`;
+    const img = a.querySelector("img");
+    img.src = foto(b.seed, 800, 600);
+    ersatz(img);
+    a.querySelector(".zeile span").textContent = b.art;
+    a.querySelector("time").textContent = b.datum;
+    a.querySelector("h3 span").textContent = b.titel;
+    a.querySelector("p").textContent = b.text;
+    journalListe.append(a);
+  });
+
+  // Einblenden beim Scrollen (Ersatz für ältere Browser)
+  if (!CSS.supports("animation-timeline: view()")) {
+    const beobachter = new IntersectionObserver(eintraege => {
+      eintraege.forEach(e => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); beobachter.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".erscheint").forEach(el => beobachter.observe(el));
   }
 
-  const portfolioRaster = document.getElementById("portfolioRaster");
-  serien.forEach((s, i) => {
-    const k = karte(s, true);
-    k.setAttribute("aria-label", `Serie ${s.zeile1} ${s.zeile2} öffnen`);
-    k.addEventListener("click", () => oeffne(i));
-    portfolioRaster.append(k);
-  });
-  const journalRaster = document.getElementById("journalRaster");
-  beitraege.forEach(b => journalRaster.append(karte(b, false)));
-
-  // Grossansicht einer Serie
+  // ---------- Grossansicht ----------
   const lb = document.getElementById("lightbox");
   const lbBild = document.getElementById("lbBild");
+  const lbLeiste = document.getElementById("lbLeiste");
   let serie = 0, nr = 0;
-  function zeige() {
+  const gross = (s, n) => foto(`${s.seed}-${n}`, innerWidth < 700 ? 1200 : 2200, innerWidth < 700 ? 800 : 1466);
+
+  function zeige(neuesNr) {
     const s = serien[serie];
-    lbBild.src = bild(`${s.seed}-${nr}`, 2000, 1333);
-    lbBild.alt = `${s.zeile1} ${s.zeile2}, Bild ${nr + 1}`;
-    document.getElementById("lbTitel").textContent = `${s.zeile1} ${s.zeile2}`;
+    nr = (neuesNr + s.anzahl) % s.anzahl;
+    lbBild.classList.add("laedt");
+    lbBild.onload = () => lbBild.classList.remove("laedt");
+    lbBild.onerror = () => lbBild.classList.remove("laedt");
+    lbBild.src = gross(s, nr);
+    lbBild.alt = `${s.z1} ${s.z2}, Bild ${nr + 1} von ${s.anzahl}`;
     document.getElementById("lbZaehler").textContent = `${nr + 1} / ${s.anzahl}`;
+    lbLeiste.querySelectorAll("button").forEach((b, i) => {
+      b.setAttribute("aria-current", i === nr);
+      if (i === nr) b.scrollIntoView({ block: "nearest", inline: "center", behavior: sanft ? "smooth" : "auto" });
+    });
+    // nächstes Bild schon vorladen
+    new Image().src = gross(s, (nr + 1) % s.anzahl);
   }
-  function oeffne(i) { serie = i; nr = 0; zeige(); lb.showModal(); }
-  function blaettern(r) { const n = serien[serie].anzahl; nr = (nr + r + n) % n; zeige(); }
-  document.getElementById("lbZu").onclick = () => lb.close();
-  document.getElementById("lbWeiter").onclick = () => blaettern(1);
-  document.getElementById("lbZurueck").onclick = () => blaettern(-1);
+  function aufbauen() {
+    const s = serien[serie];
+    document.getElementById("lbTitel").textContent = `${s.z1} ${s.z2}`;
+    document.getElementById("lbInfo").textContent = `${s.ort} · ${s.jahre}`;
+    lbLeiste.textContent = "";
+    for (let i = 0; i < s.anzahl; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Bild ${i + 1}`);
+      const t = document.createElement("img");
+      t.src = foto(`${s.seed}-${i}`, 160, 110);
+      t.alt = "";
+      t.loading = "lazy";
+      b.append(t);
+      b.addEventListener("click", () => zeige(i));
+      lbLeiste.append(b);
+    }
+  }
+  function oeffne(i, vorschau) {
+    serie = i;
+    const los = () => { aufbauen(); zeige(0); if (!lb.open) lb.showModal(); };
+    if (document.startViewTransition && sanft) {
+      vorschau.style.viewTransitionName = "foto";
+      const t = document.startViewTransition(() => {
+        vorschau.style.viewTransitionName = "";
+        lbBild.style.viewTransitionName = "foto";
+        lbBild.src = vorschau.currentSrc || vorschau.src;
+        los();
+      });
+      t.finished.finally(() => { lbBild.style.viewTransitionName = ""; });
+    } else {
+      los();
+    }
+  }
+  document.getElementById("lbZu").addEventListener("click", () => lb.close());
+  document.getElementById("lbWeiter").addEventListener("click", () => zeige(nr + 1));
+  document.getElementById("lbZurueck").addEventListener("click", () => zeige(nr - 1));
   lb.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") blaettern(1);
-    if (e.key === "ArrowLeft") blaettern(-1);
+    if (e.key === "ArrowRight") { e.preventDefault(); zeige(nr + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); zeige(nr - 1); }
   });
   let wisch = null;
-  lb.addEventListener("touchstart", e => { wisch = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", e => {
-    if (wisch === null) return;
-    const dx = e.changedTouches[0].clientX - wisch;
-    if (Math.abs(dx) > 50) blaettern(dx < 0 ? 1 : -1);
+  const buehne = document.getElementById("lbBuehne");
+  buehne.addEventListener("pointerdown", e => { wisch = { x: e.clientX, y: e.clientY }; });
+  buehne.addEventListener("pointerup", e => {
+    if (!wisch) return;
+    const dx = e.clientX - wisch.x, dy = e.clientY - wisch.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) zeige(nr + (dx < 0 ? 1 : -1));
+    else if (dy > 90) lb.close();
     wisch = null;
   });
+  lb.addEventListener("close", () => { lbBild.removeAttribute("src"); });
 
-  // Menü auf dem Handy
+  // ---------- Menü auf dem Handy ----------
   const menueKnopf = document.getElementById("menueKnopf");
   const nav = document.getElementById("hauptNav");
   function menue(offen) {
     nav.classList.toggle("offen", offen);
     menueKnopf.setAttribute("aria-expanded", offen);
     menueKnopf.setAttribute("aria-label", offen ? "Menü schliessen" : "Menü öffnen");
+    document.body.style.overflow = offen ? "hidden" : "";
   }
   menueKnopf.addEventListener("click", () => menue(!nav.classList.contains("offen")));
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menue(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("offen")) { menue(false); menueKnopf.focus(); } });
 
-  // Linie unter der Kopfzeile beim Scrollen, aktiver Menüpunkt
+  // ---------- Kopfzeile, aktiver Menüpunkt, Nach-oben-Knopf ----------
   const kopf = document.getElementById("kopf");
-  addEventListener("scroll", () => kopf.classList.toggle("gescrollt", scrollY > 10), { passive: true });
+  const nachOben = document.getElementById("nachOben");
+  let letzteY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    kopf.classList.toggle("gescrollt", y > 10);
+    kopf.classList.toggle("versteckt", y > 400 && y > letzteY && !nav.classList.contains("offen"));
+    nachOben.classList.toggle("zeigen", y > innerHeight * 1.2);
+    letzteY = y;
+  }, { passive: true });
+  nachOben.addEventListener("click", () => scrollTo({ top: 0, behavior: sanft ? "smooth" : "auto" }));
+  kopf.addEventListener("focusin", () => kopf.classList.remove("versteckt"));
   const links = [...nav.querySelectorAll("ul a")];
-  const ziele = links.map(a => document.querySelector(a.getAttribute("href")));
-  const beobachter = new IntersectionObserver(eintraege => {
+  const aktiv = new IntersectionObserver(eintraege => {
     eintraege.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle("aktiv", a.getAttribute("href") === "#" + e.target.id));
+      if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ziele.forEach(z => z && beobachter.observe(z));
+  links.forEach(a => { const z = document.querySelector(a.getAttribute("href")); if (z) aktiv.observe(z); });
 
-  // Newsletter (Beispiel ohne echten Versand)
+  // ---------- Hell und Dunkel ----------
+  document.getElementById("themaKnopf").addEventListener("click", () => {
+    const jetztDunkel = getComputedStyle(document.documentElement).colorScheme.includes("dark");
+    const neu = jetztDunkel ? "hell" : "dunkel";
+    const wechsel = () => { document.documentElement.dataset.thema = neu; };
+    if (document.startViewTransition && sanft) document.startViewTransition(wechsel); else wechsel();
+    try { localStorage.setItem("thema", neu); } catch (e) {}
+  });
+
+  // ---------- Begleiter am Mauszeiger ----------
+  const zeiger = document.getElementById("zeiger");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    addEventListener("pointermove", e => { zeiger.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true });
+    bento.addEventListener("pointerover", e => zeiger.classList.toggle("an", !!e.target.closest(".karte")));
+    bento.addEventListener("pointerleave", () => zeiger.classList.remove("an"));
+  }
+
+  // ---------- Formulare mit freundlicher Prüfung ----------
+  const form = document.getElementById("anfrageForm");
+  const texte = {
+    name: { valueMissing: "Bitte gib deinen Namen an." },
+    email: { valueMissing: "Bitte gib deine E-Mail-Adresse an.", typeMismatch: "Diese E-Mail-Adresse sieht nicht ganz richtig aus." },
+    nachricht: { valueMissing: "Erzähl mir kurz, worum es geht.", tooShort: "Ein paar Worte mehr, bitte (mindestens 10 Zeichen)." }
+  };
+  function pruefe(feld) {
+    const v = feld.validity, t = texte[feld.name] || {};
+    let text = "";
+    if (v.valueMissing) text = t.valueMissing; else if (v.typeMismatch) text = t.typeMismatch; else if (v.tooShort) text = t.tooShort;
+    feld.setAttribute("aria-invalid", text ? "true" : "false");
+    document.getElementById(`${feld.id}-fehler`).textContent = text || "";
+    return !text;
+  }
+  form.querySelectorAll("input[required], textarea[required]").forEach(f => {
+    f.addEventListener("blur", () => { if (f.value) pruefe(f); });
+    f.addEventListener("input", () => { if (f.getAttribute("aria-invalid") === "true") pruefe(f); });
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const felder = [...form.querySelectorAll("input[required], textarea[required]")];
+    const ok = felder.map(pruefe).every(Boolean);
+    const meldung = document.getElementById("meldung");
+    if (!ok) { felder.find(f => f.getAttribute("aria-invalid") === "true").focus(); meldung.className = "meldung"; meldung.textContent = ""; return; }
+    meldung.className = "meldung gut";
+    meldung.textContent = `Danke, ${form.name.value.split(" ")[0]}! Dies ist eine Beispielseite, deshalb wurde nichts versendet.`;
+    form.reset();
+  });
   document.getElementById("newsletter").addEventListener("submit", e => {
     e.preventDefault();
-    document.getElementById("danke").textContent = "Danke! Dies ist eine Beispielseite, es wurde nichts versendet.";
+    const feld = document.getElementById("nl-mail");
+    const m = document.getElementById("nl-meldung");
+    if (!feld.checkValidity()) { m.textContent = "Bitte gib eine gültige E-Mail-Adresse an."; feld.focus(); return; }
+    m.textContent = "Danke! Dies ist eine Beispielseite, es wurde nichts versendet.";
     e.target.reset();
   });
 
