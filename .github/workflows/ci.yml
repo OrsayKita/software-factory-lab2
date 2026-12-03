@@ -10,12 +10,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest ruff
+      - run: pip install pytest ruff
       - name: Code pruefen (ruff check)
         run: ruff check .
       - name: Formatierung pruefen (ruff format)
         run: ruff format --check .
-      - name: Tests und Qualitaetsschwelle (pytest)
+      - name: Tests (pytest)
         run: pytest
 
   docker:
@@ -28,29 +28,8 @@ jobs:
       - name: Container starten
         run: docker run --rm software-factory
 
-  train:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Modell trainieren
-        run: python train.py
-      - name: Genauigkeit anzeigen
-        run: cat metrics.json >> $GITHUB_STEP_SUMMARY
-      - name: Modell speichern
-        uses: actions/upload-artifact@v4
-        with:
-          name: modell
-          path: |
-            modell.joblib
-            metrics.json
-
   deploy:
-    needs: [docker, train]
+    needs: docker
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -65,9 +44,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Modell trainieren
-        run: python train.py
       - name: Webseite bauen
         run: python build_site.py
       - name: Fotografen-Website kopieren
