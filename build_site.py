@@ -13,7 +13,7 @@ html = f"""<!DOCTYPE html>
 <html lang="de">
 <head><meta charset="utf-8"><title>Software Factory</title></head>
 <body>
-<h1>Software Factory läuft!</h1>
+<h1>Meine erste Software Factory</h1>
 <ul>
 {zeilen}
 </ul>
