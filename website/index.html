@@ -181,11 +181,41 @@
 
   .fallback { background: linear-gradient(135deg, #3a332b, #1c1a17 60%, #4a3b26); }
 
+  /* Touch-Geräte: kein Mauszeiger, also kein Linsen-Cursor */
+  @media (hover: none), (pointer: coarse) {
+    .hero { cursor: auto; }
+    .lens, .hint { display: none; }
+    .kachel span { opacity: 1; }
+    .serie:hover img, .kachel:hover img { transform: none; filter: none; }
+  }
   @media (max-width: 760px) {
+    .nav { padding: 16px 18px; }
+    .logo { white-space: nowrap; font-size: 1.05rem; }
+    .nav a { font-size: .78rem; }
+    .theme-btn { padding: 5px 11px; font-size: .72rem; }
+    dialog { background: #080807; }
     .nav ul li.optional { display: none; }
+    .nav ul { gap: 16px; }
     .ueber { grid-template-columns: 1fr; }
     .hint { display: none; }
     .hero { cursor: auto; }
+    .hero-text { bottom: 48px; right: 18px; }
+    section.block { padding: 72px 18px; }
+    .kopf { margin-bottom: 28px; }
+    .serien { gap: 14px; margin: 0 -18px; padding: 0 18px 20px; scroll-padding: 0 18px; }
+    .serie { flex-basis: 80vw; }
+    .serie h3 { font-size: 1.3rem; }
+    .raster { columns: 2; column-gap: 10px; }
+    .kachel { margin-bottom: 10px; border-radius: 10px; }
+    .kachel span { font-size: .65rem; left: 8px; bottom: 8px; padding: 3px 8px; }
+    .filter { gap: 8px; }
+    .filter button { padding: 7px 14px; font-size: .85rem; }
+    .fakten { gap: 24px; }
+    .fakten b { font-size: 2rem; }
+    .ueber .portrait { aspect-ratio: 4 / 5; }
+    footer { flex-direction: column; padding: 24px 18px; }
+    .lb { padding: 14px 12px; }
+    .lb button { padding: 10px 14px; font-size: .85rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -356,17 +386,40 @@
   const heroBild = "https://picsum.photos/seed/noa-hero/1920/1200";
   document.getElementById("heroSw").style.backgroundImage = `url(${heroBild})`;
   document.getElementById("heroFarbe").style.backgroundImage = `url(${heroBild})`;
-  let ziel = { x: innerWidth * 0.62, y: innerHeight * 0.42 }, jetzt = { ...ziel };
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    ziel = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-  hero.addEventListener("pointerdown", () => hero.style.setProperty("--r", "360px"));
-  hero.addEventListener("pointerup", () => hero.style.setProperty("--r", "220px"));
   const bewegt = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  (function schleife() {
-    jetzt.x += (ziel.x - jetzt.x) * (bewegt ? 0.12 : 1);
-    jetzt.y += (ziel.y - jetzt.y) * (bewegt ? 0.12 : 1);
+  const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+  let ziel = { x: innerWidth * 0.62, y: innerHeight * 0.42 }, jetzt = { ...ziel };
+  let angetipptBis = 0;
+
+  if (touch) {
+    // Handy: Das Licht wandert von selbst langsam über das Bild.
+    // Antippen holt es kurz an die getippte Stelle.
+    hero.style.setProperty("--r", Math.round(Math.min(innerWidth, innerHeight) * 0.42) + "px");
+    hero.addEventListener("click", e => {
+      const r = hero.getBoundingClientRect();
+      ziel = { x: e.clientX - r.left, y: e.clientY - r.top };
+      angetipptBis = performance.now() + 2500;
+    });
+  } else {
+    // Computer: Das Licht folgt der Maus.
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      ziel = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    hero.addEventListener("pointerdown", () => hero.style.setProperty("--r", "360px"));
+    hero.addEventListener("pointerup", () => hero.style.setProperty("--r", "220px"));
+  }
+
+  (function schleife(t = 0) {
+    if (touch && t > angetipptBis) {
+      const b = hero.clientWidth, h = hero.clientHeight;
+      ziel = bewegt
+        ? { x: b * (0.5 + 0.3 * Math.sin(t * 0.00035)), y: h * (0.4 + 0.18 * Math.sin(t * 0.00051 + 1)) }
+        : { x: b * 0.55, y: h * 0.38 };
+    }
+    const tempo = bewegt ? (touch ? 0.05 : 0.12) : 1;
+    jetzt.x += (ziel.x - jetzt.x) * tempo;
+    jetzt.y += (ziel.y - jetzt.y) * tempo;
     hero.style.setProperty("--x", jetzt.x + "px");
     hero.style.setProperty("--y", jetzt.y + "px");
     requestAnimationFrame(schleife);
@@ -415,6 +468,16 @@
     if (e.key === "ArrowLeft") blaettern(-1);
   });
   lb.addEventListener("click", e => { if (e.target.classList.contains("lb-bild")) lb.close(); });
+
+  // Wischen in der Grossansicht (Handy)
+  let wischStart = null;
+  lb.addEventListener("touchstart", e => { wischStart = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (wischStart === null) return;
+    const dx = e.changedTouches[0].clientX - wischStart;
+    if (Math.abs(dx) > 50) blaettern(dx < 0 ? 1 : -1);
+    wischStart = null;
+  });
 
   // Tag- und Nachtmodus
   const themaKnopf = document.getElementById("themaKnopf");
