@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa Albrecht – Fotografie, Zürich</title>
+<meta name="description" content="Noa Albrecht fotografiert Menschen, Städte und Licht. Portfolio, Serien und Kontakt.">
+<style>
+  :root {
+    --bg: #0e0e0d;
+    --fg: #f1ede6;
+    --muted: #9a958c;
+    --line: rgba(241, 237, 230, 0.14);
+    --accent: #e8b04b;
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="tag"] {
+    --bg: #f3efe8;
+    --fg: #191816;
+    --muted: #6b665e;
+    --line: rgba(25, 24, 22, 0.14);
+    --accent: #b5651d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.6;
+    transition: background .6s ease, color .6s ease;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Filmkorn */
+  body::after {
+    content: "";
+    position: fixed; inset: -50%;
+    pointer-events: none; z-index: 100;
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: korn 1s steps(4) infinite;
+  }
+  @keyframes korn {
+    0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); }
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px clamp(20px, 4vw, 56px);
+    mix-blend-mode: difference; color: #f1ede6;
+  }
+  .logo { font-family: var(--serif); font-size: 1.25rem; letter-spacing: .02em; text-decoration: none; }
+  .nav ul { display: flex; gap: clamp(14px, 3vw, 36px); list-style: none; align-items: center; }
+  .nav a { text-decoration: none; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+  .theme-btn {
+    font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px;
+  }
+
+  /* Hero mit Licht-Kegel */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; cursor: none; }
+  .hero-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .hero-img.sw { filter: grayscale(1) contrast(1.1) brightness(.55); }
+  .hero-img.farbe {
+    -webkit-mask-image: radial-gradient(circle var(--r, 220px) at var(--x, 50%) var(--y, 50%), #000 55%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r, 220px) at var(--x, 50%) var(--y, 50%), #000 55%, transparent 100%);
+    transition: -webkit-mask-size .3s;
+  }
+  .hero-text {
+    position: absolute; left: clamp(20px, 4vw, 56px); bottom: clamp(40px, 9vh, 96px);
+    color: #f1ede6; pointer-events: none; max-width: 1100px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(3rem, 11vw, 10rem); line-height: .9; letter-spacing: -.03em;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p { margin-top: 18px; font-size: clamp(1rem, 1.6vw, 1.25rem); color: rgba(241, 237, 230, .8); max-width: 34ch; }
+  .hint {
+    position: absolute; right: clamp(20px, 4vw, 56px); bottom: clamp(40px, 9vh, 96px);
+    color: rgba(241, 237, 230, .7); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    pointer-events: none;
+  }
+  .lens {
+    position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border: 1px solid rgba(241, 237, 230, .8); border-radius: 50%;
+    pointer-events: none; left: var(--x, 50%); top: var(--y, 50%);
+    display: grid; place-items: center;
+  }
+  .lens::after { content: ""; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+
+  /* Abschnitte */
+  section.block { padding: clamp(80px, 14vh, 160px) clamp(20px, 4vw, 56px); }
+  .kopf { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .kopf h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.02em; }
+  .kopf .nr { color: var(--muted); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Serien: horizontal ziehen */
+  .serien {
+    display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 24px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--muted) transparent;
+  }
+  .serien.zieht { cursor: grabbing; scroll-snap-type: none; }
+  .serie { flex: 0 0 min(78vw, 460px); scroll-snap-align: start; user-select: none; }
+  .serie .bild { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #2a2825; }
+  .serie img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+  .serie:hover img { transform: scale(1.06); }
+  .serie h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin-top: 16px; }
+  .serie p { color: var(--muted); font-size: .95rem; }
+
+  /* Portfolio mit Filter */
+  .filter { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filter button {
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-size: .9rem;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .filter button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .raster { columns: 3 300px; column-gap: 20px; }
+  .kachel {
+    break-inside: avoid; margin-bottom: 20px; border-radius: var(--radius); overflow: hidden;
+    position: relative; display: block; width: 100%; background: #2a2825;
+    opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease;
+  }
+  .kachel.sichtbar { opacity: 1; transform: none; }
+  .kachel[hidden] { display: none; }
+  .kachel img { width: 100%; height: auto; transition: transform .8s ease, filter .8s ease; }
+  .kachel:hover img { transform: scale(1.04); filter: saturate(1.15); }
+  .kachel span {
+    position: absolute; left: 14px; bottom: 12px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: #f1ede6; background: rgba(14, 14, 13, .55); padding: 4px 10px; border-radius: 999px;
+    opacity: 0; transition: opacity .4s;
+  }
+  .kachel:hover span, .kachel:focus-visible span { opacity: 1; }
+  .kachel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Über mich */
+  .ueber { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ueber .portrait { aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; background: #2a2825; }
+  .ueber .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .ueber blockquote { font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.8rem); line-height: 1.2; letter-spacing: -.01em; }
+  .ueber blockquote em { color: var(--accent); }
+  .ueber p { color: var(--muted); margin-top: 24px; max-width: 52ch; }
+  .fakten { display: flex; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+  .fakten b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.4rem; color: var(--fg); }
+  .fakten small { color: var(--muted); font-size: .85rem; }
+
+  /* Kontakt */
+  .kontakt { text-align: center; border-top: 1px solid var(--line); }
+  .kontakt h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 9vw, 8rem); line-height: .95; letter-spacing: -.03em; }
+  .kontakt a.mail {
+    display: inline-block; margin-top: 32px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); text-decoration: none;
+    border-bottom: 1px solid var(--accent); padding-bottom: 4px;
+  }
+  .kontakt p { color: var(--muted); margin-top: 16px; }
+  footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 28px clamp(20px, 4vw, 56px); color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line);
+  }
+
+  /* Lightbox */
+  dialog {
+    border: none; background: rgba(8, 8, 7, .94); color: #f1ede6;
+    width: 100vw; height: 100vh; max-width: none; max-height: none; padding: 0;
+  }
+  dialog::backdrop { background: transparent; }
+  .lb { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 20px clamp(16px, 3vw, 40px); }
+  .lb-top, .lb-unten { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; letter-spacing: .06em; }
+  .lb-bild { display: grid; place-items: center; min-height: 0; padding: 16px 0; }
+  .lb-bild img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
+  .lb button { padding: 10px 16px; border: 1px solid rgba(241, 237, 230, .3); border-radius: 999px; }
+  .lb button:hover { border-color: #f1ede6; }
+
+  .fallback { background: linear-gradient(135deg, #3a332b, #1c1a17 60%, #4a3b26); }
+
+  @media (max-width: 760px) {
+    .nav ul li.optional { display: none; }
+    .ueber { grid-template-columns: 1fr; }
+    .hint { display: none; }
+    .hero { cursor: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .kachel { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <a class="logo" href="#">Noa Albrecht</a>
+  <ul>
+    <li class="optional"><a href="#serien">Serien</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li class="optional"><a href="#ueber">Über mich</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><button class="theme-btn" id="themaKnopf" type="button" aria-label="Zwischen Nacht- und Tagmodus wechseln">Tag</button></li>
+  </ul>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-img sw" id="heroSw" role="img" aria-label="Stadtansicht in Schwarzweiss"></div>
+  <div class="hero-img farbe" id="heroFarbe" aria-hidden="true"></div>
+  <div class="lens" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1>Ich fotografiere<br><em>Licht</em>, nicht Dinge.</h1>
+    <p>Portraits, Städte und stille Momente. Fotografin aus Zürich.</p>
+  </div>
+  <div class="hint">Bewege die Maus: Du bist das Licht</div>
+</header>
+
+<main>
+  <section class="block" id="serien">
+    <div class="kopf">
+      <h2>Serien</h2>
+      <span class="nr">01 · Zum Blättern ziehen</span>
+    </div>
+    <div class="serien" id="serienLeiste">
+      <article class="serie"><div class="bild"><img src="https://picsum.photos/seed/noa-nebel/900/1125" alt="Serie Nebelstadt" loading="lazy"></div><h3>Nebelstadt</h3><p>Zürich im November, 2025</p></article>
+      <article class="serie"><div class="bild"><img src="https://picsum.photos/seed/noa-blau/900/1125" alt="Serie Blaue Stunde" loading="lazy"></div><h3>Blaue Stunde</h3><p>Zwanzig Minuten nach Sonnenuntergang, 2025</p></article>
+      <article class="serie"><div class="bild"><img src="https://picsum.photos/seed/noa-haende/900/1125" alt="Serie Hände" loading="lazy"></div><h3>Hände</h3><p>Handwerkerinnen und ihre Werkzeuge, 2024</p></article>
+      <article class="serie"><div class="bild"><img src="https://picsum.photos/seed/noa-see/900/1125" alt="Serie Seeufer" loading="lazy"></div><h3>Seeufer</h3><p>Ein Jahr am selben Steg, 2024</p></article>
+      <article class="serie"><div class="bild"><img src="https://picsum.photos/seed/noa-beton/900/1125" alt="Serie Beton und Himmel" loading="lazy"></div><h3>Beton &amp; Himmel</h3><p>Architektur von unten, 2023</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="portfolio">
+    <div class="kopf">
+      <h2>Portfolio</h2>
+      <div class="filter" role="group" aria-label="Portfolio filtern">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="portrait" aria-pressed="false">Portrait</button>
+        <button type="button" data-filter="stadt" aria-pressed="false">Stadt</button>
+        <button type="button" data-filter="natur" aria-pressed="false">Natur</button>
+      </div>
+    </div>
+    <div class="raster" id="raster"></div>
+  </section>
+
+  <section class="block" id="ueber">
+    <div class="ueber">
+      <div class="portrait"><img src="https://picsum.photos/seed/noa-portrait/900/1200" alt="Portrait von Noa Albrecht" loading="lazy"></div>
+      <div>
+        <div class="kopf" style="margin-bottom:24px"><span class="nr">03 · Über mich</span></div>
+        <blockquote>„Ein gutes Foto entsteht, wenn ich aufhöre zu suchen und <em>anfange zu warten</em>.“</blockquote>
+        <p>Ich bin Noa, Fotografin in Zürich. Ich arbeite mit natürlichem Licht, wenig Ausrüstung und viel Geduld. Für Menschen, Marken und Magazine, die lieber echt als perfekt aussehen.</p>
+        <div class="fakten">
+          <div><b>12</b><small>Jahre hinter der Kamera</small></div>
+          <div><b>40+</b><small>Ausstellungen und Publikationen</small></div>
+          <div><b>1</b><small>Lieblingsobjektiv, 35 mm</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block kontakt" id="kontakt">
+    <h2>Lass uns<br>Licht finden.</h2>
+    <a class="mail" href="mailto:hallo@noa-albrecht.example">hallo@noa-albrecht.example</a>
+    <p>Portraits, Reportagen und Auftragsarbeiten in der ganzen Schweiz.</p>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="jahr"></span> Noa Albrecht · Fiktives Beispielprojekt</span>
+  <span>Automatisch veröffentlicht von meiner Software Factory</span>
+</footer>
+
+<dialog id="lightbox" aria-label="Bildansicht">
+  <div class="lb">
+    <div class="lb-top"><span id="lbTitel"></span><button type="button" id="lbZu" aria-label="Schliessen">Schliessen ✕</button></div>
+    <div class="lb-bild"><img id="lbBild" alt=""></div>
+    <div class="lb-unten">
+      <button type="button" id="lbZurueck" aria-label="Vorheriges Bild">← Zurück</button>
+      <span id="lbZaehler"></span>
+      <button type="button" id="lbWeiter" aria-label="Nächstes Bild">Weiter →</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Platzhalter-Fotos: einfach durch eigene Dateien ersetzen, z. B. "fotos/portrait-1.jpg"
+  const fotos = [
+    { titel: "Morgenlicht", kategorie: "portrait", seed: "noa-p1", b: 800, h: 1000 },
+    { titel: "Gleis 7", kategorie: "stadt", seed: "noa-s1", b: 1200, h: 800 },
+    { titel: "Nebelwald", kategorie: "natur", seed: "noa-n1", b: 800, h: 1100 },
+    { titel: "Die Schneiderin", kategorie: "portrait", seed: "noa-p2", b: 800, h: 1000 },
+    { titel: "Langstrasse, 23 Uhr", kategorie: "stadt", seed: "noa-s2", b: 800, h: 1100 },
+    { titel: "Gletscherblau", kategorie: "natur", seed: "noa-n2", b: 1200, h: 800 },
+    { titel: "Zwei Schwestern", kategorie: "portrait", seed: "noa-p3", b: 1200, h: 900 },
+    { titel: "Brückenschatten", kategorie: "stadt", seed: "noa-s3", b: 800, h: 1000 },
+    { titel: "Erster Schnee", kategorie: "natur", seed: "noa-n3", b: 800, h: 1000 },
+    { titel: "Der Fischer", kategorie: "portrait", seed: "noa-p4", b: 800, h: 1100 },
+    { titel: "Dächer", kategorie: "stadt", seed: "noa-s4", b: 1200, h: 800 },
+    { titel: "Nach dem Regen", kategorie: "natur", seed: "noa-n4", b: 800, h: 1000 }
+  ];
+  const url = (f, faktor = 1) => `https://picsum.photos/seed/${f.seed}/${f.b * faktor}/${f.h * faktor}`;
+
+  // Bilder, die nicht laden, bekommen eine ruhige Farbfläche
+  const ersatz = img => img.addEventListener("error", () => {
+    img.style.visibility = "hidden";
+    img.parentElement.classList.add("fallback");
+  });
+  document.querySelectorAll("img").forEach(ersatz);
+
+  // Portfolio aufbauen
+  const raster = document.getElementById("raster");
+  fotos.forEach((f, i) => {
+    const k = document.createElement("button");
+    k.className = "kachel";
+    k.type = "button";
+    k.dataset.kategorie = f.kategorie;
+    k.dataset.index = i;
+    k.setAttribute("aria-label", `${f.titel} vergrössern`);
+    const img = document.createElement("img");
+    img.src = url(f);
+    img.alt = f.titel;
+    img.loading = "lazy";
+    img.width = f.b;
+    img.height = f.h;
+    ersatz(img);
+    const s = document.createElement("span");
+    s.textContent = f.titel;
+    k.append(img, s);
+    raster.append(k);
+  });
+
+  // Kacheln beim Scrollen einblenden
+  const beobachter = new IntersectionObserver(eintraege => {
+    eintraege.forEach(e => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); beobachter.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".kachel").forEach(k => beobachter.observe(k));
+
+  // Filter
+  document.querySelectorAll(".filter button").forEach(knopf => {
+    knopf.addEventListener("click", () => {
+      document.querySelectorAll(".filter button").forEach(b => b.setAttribute("aria-pressed", b === knopf));
+      const wahl = knopf.dataset.filter;
+      document.querySelectorAll(".kachel").forEach(k => {
+        k.hidden = wahl !== "alle" && k.dataset.kategorie !== wahl;
+        if (!k.hidden) k.classList.add("sichtbar");
+      });
+    });
+  });
+
+  // Hero: Farbe nur im Lichtkegel
+  const hero = document.getElementById("hero");
+  const heroBild = "https://picsum.photos/seed/noa-hero/1920/1200";
+  document.getElementById("heroSw").style.backgroundImage = `url(${heroBild})`;
+  document.getElementById("heroFarbe").style.backgroundImage = `url(${heroBild})`;
+  let ziel = { x: innerWidth * 0.62, y: innerHeight * 0.42 }, jetzt = { ...ziel };
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    ziel = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+  hero.addEventListener("pointerdown", () => hero.style.setProperty("--r", "360px"));
+  hero.addEventListener("pointerup", () => hero.style.setProperty("--r", "220px"));
+  const bewegt = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function schleife() {
+    jetzt.x += (ziel.x - jetzt.x) * (bewegt ? 0.12 : 1);
+    jetzt.y += (ziel.y - jetzt.y) * (bewegt ? 0.12 : 1);
+    hero.style.setProperty("--x", jetzt.x + "px");
+    hero.style.setProperty("--y", jetzt.y + "px");
+    requestAnimationFrame(schleife);
+  })();
+
+  // Serien: mit der Maus ziehen
+  const leiste = document.getElementById("serienLeiste");
+  let start = null;
+  leiste.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") return;
+    start = { x: e.clientX, scroll: leiste.scrollLeft };
+    leiste.classList.add("zieht");
+  });
+  addEventListener("pointermove", e => { if (start) leiste.scrollLeft = start.scroll - (e.clientX - start.x); });
+  addEventListener("pointerup", () => { start = null; leiste.classList.remove("zieht"); });
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbBild = document.getElementById("lbBild");
+  let aktuell = 0;
+  const sichtbare = () => [...document.querySelectorAll(".kachel:not([hidden])")].map(k => Number(k.dataset.index));
+  function zeige(i) {
+    aktuell = i;
+    const f = fotos[i], liste = sichtbare();
+    lbBild.src = url(f, 2);
+    lbBild.alt = f.titel;
+    document.getElementById("lbTitel").textContent = f.titel;
+    document.getElementById("lbZaehler").textContent = `${liste.indexOf(i) + 1} / ${liste.length}`;
+  }
+  function blaettern(richtung) {
+    const liste = sichtbare();
+    const pos = (liste.indexOf(aktuell) + richtung + liste.length) % liste.length;
+    zeige(liste[pos]);
+  }
+  raster.addEventListener("click", e => {
+    const k = e.target.closest(".kachel");
+    if (!k) return;
+    zeige(Number(k.dataset.index));
+    lb.showModal();
+  });
+  document.getElementById("lbZu").onclick = () => lb.close();
+  document.getElementById("lbWeiter").onclick = () => blaettern(1);
+  document.getElementById("lbZurueck").onclick = () => blaettern(-1);
+  lb.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") blaettern(1);
+    if (e.key === "ArrowLeft") blaettern(-1);
+  });
+  lb.addEventListener("click", e => { if (e.target.classList.contains("lb-bild")) lb.close(); });
+
+  // Tag- und Nachtmodus
+  const themaKnopf = document.getElementById("themaKnopf");
+  themaKnopf.addEventListener("click", () => {
+    const tag = document.documentElement.dataset.theme === "tag";
+    document.documentElement.dataset.theme = tag ? "" : "tag";
+    themaKnopf.textContent = tag ? "Tag" : "Nacht";
+  });
+
+  document.getElementById("jahr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

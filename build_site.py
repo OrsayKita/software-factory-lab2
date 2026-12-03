@@ -23,5 +23,5 @@ html = f"""<!DOCTYPE html>
 """
 
 Path("site").mkdir(exist_ok=True)
-Path("site/index.html").write_text(html, encoding="utf-8")
-print("Webseite erstellt: site/index.html")
+Path("site/status.html").write_text(html, encoding="utf-8")
+print("Webseite erstellt: site/status.html")
